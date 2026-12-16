@@ -1,14 +1,30 @@
 import { environment } from '../../../environments/environment';
 import { EventoListado } from '../../models/api.models';
 
-const SESSION_IMAGES = [
-  'alienmilk-session-red.jpg',
-  'alienmilk-session-lab.jpg',
-  'alienmilk-session-unnamed.jpg',
-  'alienmilk-session-conejo-de-chocolate.jpg',
-  'alienmilk-session-road.jpg',
-  'alienmilk-session-road2.jpg',
-] as const;
+/**
+ * Las fotos de la web con dueña: cada sesión de fábrica (y el 33.º Congreso Galactoláctico, de las de demo)
+ * tiene la suya, también en sus nuevas convocatorias («· II»). Por nombre sin tildes ni mayúsculas.
+ */
+const SESSION_IMAGES_BY_NAME: Record<string, string> = {
+  'cata de leche abducida': 'alienmilk-session-cata-abducida.webp',
+  'abduccion suave para principiantes': 'alienmilk-session-abduccion-suave.webp',
+  'ruta nocturna por el hangar': 'alienmilk-session-hangar.webp',
+  'taller de espuma galactica': 'alienmilk-session-espuma.webp',
+  'sesion eclipse lunar': 'alienmilk-session-eclipse.webp',
+  '33.º congreso galactolactico': 'alienmilk-session-congreso.webp',
+};
+
+/** Para las demás, una de las mismas fotos según su número. */
+const SESSION_IMAGES = Object.values(SESSION_IMAGES_BY_NAME);
+
+function imageKey(name: string): string {
+  return name
+    .split(' · ')[0]
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase()
+    .trim();
+}
 
 const SESSION_ANOMALIES = [
   'Procedencia no declarada',
@@ -22,13 +38,16 @@ function positiveIndex(value: number, length: number): number {
 
 /**
  * La foto de la sesión: la propia, si se subió desde el panel (su nombre cambia con cada foto, y la
- * dirección con él), o una de las de la web, según su número.
+ * dirección con él), o una de las de la web: la suya, si la tiene, o una según su número.
  */
 export function sessionImage(session: EventoListado): string {
   if (session.imagen) {
     return `${environment.apiUrl}/eventos/${session.idEvento}/imagen?v=${encodeURIComponent(session.imagen)}`;
   }
-  return SESSION_IMAGES[positiveIndex(session.idEvento, SESSION_IMAGES.length)];
+  return (
+    SESSION_IMAGES_BY_NAME[imageKey(session.nombre ?? '')] ??
+    SESSION_IMAGES[positiveIndex(session.idEvento, SESSION_IMAGES.length)]
+  );
 }
 
 export function archiveCode(session: EventoListado): string {

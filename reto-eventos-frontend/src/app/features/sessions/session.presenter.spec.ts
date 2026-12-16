@@ -34,8 +34,13 @@ describe('session presenter', () => {
   });
 
   it('selects images deterministically and safely for any numeric id', () => {
-    expect(sessionImage(session(2))).toBe('alienmilk-session-unnamed.jpg');
-    expect(sessionImage(session(-1))).toBe('alienmilk-session-road2.jpg');
+    expect(sessionImage(session(2))).toBe('alienmilk-session-hangar.webp');
+    expect(sessionImage(session(-1))).toBe('alienmilk-session-congreso.webp');
+    expect(sessionImage({ ...session(9), nombre: 'Sesion Eclipse Lunar' })).toBe('alienmilk-session-eclipse.webp');
+    expect(sessionImage({ ...session(9), nombre: '33.º Congreso Galactoláctico · II' })).toBe('alienmilk-session-congreso.webp');
+    expect(sessionImage({ ...session(9), nombre: 'Abducción Suave para Principiantes · II' })).toBe(
+      'alienmilk-session-abduccion-suave.webp',
+    );
     expect(sessionImage({ ...session(2), imagen: 'sesion-2-ab12.jpg' })).toBe(
       '/api/eventos/2/imagen?v=sesion-2-ab12.jpg',
     );

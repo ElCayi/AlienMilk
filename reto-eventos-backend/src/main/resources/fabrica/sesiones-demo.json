@@ -321,7 +321,7 @@
           },
           {
             "hora": "20:45",
-            "titulo": "Primeros pases"
+            "titulo": "Discurso de clausura y primeros pases"
           },
           {
             "hora": "21:40",
@@ -479,6 +479,67 @@
           {
             "etiqueta": "Indumentaria",
             "valor": "Bata y gafas, que se proporcionan en sala."
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "33.º Congreso Galactoláctico",
+      "descripcion": "Cena de clausura del congreso anual de la industria galactoláctica: siete pases y siete leches de archivo en una sola mesa de sesenta cubiertos",
+      "tipo": "CATA_COSMICA",
+      "horaInicio": "20:30",
+      "duracion": 180,
+      "direccion": "Comedor del Mirador, Terminal de Rea",
+      "aforoMaximo": 60,
+      "minimoAsistencia": 24,
+      "precio": 95,
+      "expediente": {
+        "entradilla": "Durante tres días, productores, archivos y organismos de origen debaten a puerta cerrada. La cena de clausura es la única parte del congreso abierta al público: sesenta cubiertos frente al ventanal de Rea, a la hora en que Saturno lo ocupa entero.",
+        "texto": [
+          "Cada pase acompaña una leche del archivo, de la más ligera a la más densa. Las raciones son pequeñas y el ritmo, pausado: la mesa entera recibe cada servicio a la vez.",
+          "Los centros de mesa forman parte del menú. El personal de sala indicará cuándo."
+        ],
+        "procedencia": "Selección del Archivo AlienMilk",
+        "notasCata": [
+          {
+            "etiqueta": "Pases",
+            "valor": "Siete"
+          },
+          {
+            "etiqueta": "Maridaje",
+            "valor": "Una leche por pase"
+          },
+          {
+            "etiqueta": "Servicio",
+            "valor": "Simultáneo, a mesa completa"
+          }
+        ],
+        "programa": [
+          {
+            "hora": "20:30",
+            "titulo": "Acreditación y aperitivo en el mirador"
+          },
+          {
+            "hora": "21:00",
+            "titulo": "Discurso de clausura y primeros pases"
+          },
+          {
+            "hora": "22:15",
+            "titulo": "Centros de mesa"
+          },
+          {
+            "hora": "22:45",
+            "titulo": "Últimos pases"
+          },
+          {
+            "hora": "23:30",
+            "titulo": "Cierre"
+          }
+        ],
+        "acceso": [
+          {
+            "etiqueta": "Indumentaria",
+            "valor": "Formal. El comedor se mantiene a 19 °C."
           }
         ]
       }

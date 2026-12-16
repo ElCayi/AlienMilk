@@ -67,15 +67,15 @@ class SesionesDemoServiceTest {
 		List<Evento> programa = new ArrayList<>();
 		when(eventos.findAll()).thenAnswer(llamada -> List.copyOf(programa));
 
-		// Tres pulsaciones recorren las ocho plantillas: ninguna falla al validarse.
-		for (int vez = 0; vez < 3; vez++) {
+		// Cuatro pulsaciones recorren las nueve plantillas: ninguna falla al validarse.
+		for (int vez = 0; vez < 4; vez++) {
 			programa.addAll(catalogo.anadir());
 		}
 		Set<String> nombres = new HashSet<>(programa.stream().map(Evento::getNombre).toList());
-		assertThat(programa).hasSize(9).allSatisfy(evento -> assertThat(evento.getHoraInicio()).isNotNull());
-		assertThat(nombres).hasSize(9).contains("Degustación de Calostro de Ganímedes",
-				"Laboratorio de Texturas Volátiles", "Degustación de Calostro de Ganímedes · II");
-		verify(expedientes, times(9)).save(any(Expediente.class));
+		assertThat(programa).hasSize(12).allSatisfy(evento -> assertThat(evento.getHoraInicio()).isNotNull());
+		assertThat(nombres).hasSize(12).contains("Degustación de Calostro de Ganímedes",
+				"Laboratorio de Texturas Volátiles", "33.º Congreso Galactoláctico", "Degustación de Calostro de Ganímedes · II");
+		verify(expedientes, times(12)).save(any(Expediente.class));
 	}
 
 	@Test

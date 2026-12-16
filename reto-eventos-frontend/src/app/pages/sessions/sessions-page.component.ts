@@ -48,7 +48,10 @@ import { filterSessions } from '../../features/sessions/session-search';
 import { EventoDetalle, EventoListado } from '../../models/api.models';
 import { SessionDossier } from '../../models/session-dossier.models';
 
-type DossierTab = 'expediente' | 'cata' | 'programa' | 'acceso' | 'equipo' | 'preguntas';
+/** El enlace a las condiciones («/sesiones#devoluciones»), desde el menú o la reserva, abre su diálogo. */
+const REFUNDS_FRAGMENT = 'devoluciones';
+
+type DossierTab ='expediente' | 'cata' | 'programa' | 'acceso' | 'equipo' | 'preguntas';
 
 interface OpenedSession {
   detail: EventoDetalle;
@@ -83,6 +86,7 @@ export class SessionsPageComponent implements OnInit {
   private readonly indexTrack = viewChild<ElementRef<HTMLElement>>('indexTrack');
   private readonly fileAnchor = viewChild<ElementRef<HTMLElement>>('fileAnchor');
   private readonly dossierMedia = viewChild<ElementRef<HTMLElement>>('dossierMedia');
+  private readonly refundsDialog = viewChild.required<ElementRef<HTMLDialogElement>>('refundsDialog');
   readonly authService = inject(AuthService);
 
   readonly sessions = signal<EventoListado[]>([]);
@@ -262,6 +266,11 @@ export class SessionsPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.watchSectionScroll();
+    this.route.fragment.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((fragment) => {
+      if (fragment === REFUNDS_FRAGMENT) {
+        setTimeout(() => this.openRefunds());
+      }
+    });
     if (this.route.snapshot.queryParamMap.get(PREVIEW_PARAM)) {
       this.previewMode.set(true);
       this.applyPreview();
@@ -498,6 +507,33 @@ export class SessionsPageComponent implements OnInit {
 
   toggleImage(): void {
     this.imageExpanded.update((expanded) => !expanded);
+  }
+
+  /** Las condiciones de cambios y devoluciones, en su diálogo. */
+  openRefunds(): void {
+    const dialog = this.refundsDialog().nativeElement;
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+  }
+
+  closeRefunds(): void {
+    this.refundsDialog().nativeElement.close();
+  }
+
+  /**
+   * Si se abrió desde «#devoluciones» (menú o enlace), al cerrar se quita de la dirección: así el
+   * mismo enlace vuelve a abrirlo y «Atrás» no lo reabre.
+   */
+  onRefundsClose(): void {
+    if (this.route.snapshot.fragment === REFUNDS_FRAGMENT) {
+      void this.router.navigate([], {
+        relativeTo: this.route,
+        queryParamsHandling: 'preserve',
+        replaceUrl: true,
+        scroll: 'manual',
+      });
+    }
   }
 
   @HostListener('document:keydown.escape')

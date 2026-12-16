@@ -1,26 +1,105 @@
-/* Cambios, cancelaciones y devoluciones: al final del programa, con el vocabulario del recuadro de
-   colaboraciones (borde claro sobre la textura, rótulo coral). A la izquierda, el título y la regla
-   general; a la derecha, los seis casos de dos en dos; debajo, la disposición general. */
+/* Cambios, cancelaciones y devoluciones: plegados en una franja entre los créditos de colaboración y
+   el paso a otra sesión, con el vocabulario de ese recuadro (borde claro sobre la textura, rótulo
+   coral). El texto entero se lee en un diálogo de fondo claro, más cómodo para leer de seguido. */
 .refunds {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
-  gap: clamp(1.5rem, 3vw, 3rem) clamp(1.5rem, 4vw, 4rem);
-  margin-top: clamp(3rem, 6vw, 5rem);
-  padding: clamp(1.75rem, 3vw, 2.75rem) clamp(1.5rem, 2.4vw, 2.25rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem clamp(1.5rem, 4vw, 4rem);
+  margin-block: calc(1.25rem + 0.65rem);
+  padding: clamp(1.25rem, 2vw, 1.75rem) clamp(1.5rem, 2.4vw, 2.25rem);
   border: 2px solid var(--light);
   border-radius: var(--corner) 1rem 1rem 1rem;
   color: #faf9f7;
 }
 
-.refunds h2 {
-  margin: 0.8rem 0 0;
+.refunds h3 {
+  margin: 0.6rem 0 0;
+  text-wrap: balance;
+  font: 400 clamp(1.5rem, 2vw, 2rem) / 1 var(--condensed);
+}
+
+.refunds-open {
+  flex: 0 0 auto;
+  font-size: 1rem;
+}
+
+/* El diálogo: hoja clara sobre el fondo oscurecido, con su propio desplazamiento. */
+.refunds-dialog {
+  width: min(64rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: 1.5rem 0.6rem 0.6rem;
+  color: #151217;
+  background: #ffffff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(21, 18, 23, 0.3) transparent;
+}
+
+.refunds-dialog::backdrop {
+  background: rgba(5, 10, 16, 0.72);
+  backdrop-filter: blur(3px);
+}
+
+.refunds-dialog[open] {
+  animation: refunds-dialog-in 180ms ease-out;
+}
+
+.refunds-panel {
+  position: relative;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.refunds-close {
+  position: absolute;
+  top: clamp(1rem, 3vw, 1.75rem);
+  right: clamp(1rem, 3vw, 1.75rem);
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid rgba(21, 18, 23, 0.4);
+  border-radius: 50%;
+  color: #151217;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.refunds-close svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.refunds-close:is(:hover, :focus-visible) {
+  border-color: #ff7f7f;
+  color: #ff7f7f;
+}
+
+.refunds-close:focus-visible {
+  outline: 2px solid #ff7f7f;
+  outline-offset: 3px;
+}
+
+.refunds-panel h2 {
+  margin: 0.8rem 3rem 0 0;
   text-wrap: balance;
   font: 400 clamp(1.8rem, 2.6vw, 2.6rem) / 1 var(--condensed);
 }
 
-.refunds p:not(.station-code) {
+.refunds-panel p:not(.station-code) {
   margin: 0;
-  color: rgba(250, 249, 247, 0.88);
+  color: #3a3540;
   font-size: 0.95rem;
   line-height: 1.6;
   text-align: justify;
@@ -28,7 +107,9 @@
   hyphens: auto;
 }
 
-.refunds-heading > p:last-child {
+/* El aire de siempre entre título y párrafo (lo pisaba el margen cero de arriba). */
+.refunds-panel p.refunds-intro {
+  max-width: 48rem;
   margin-top: 1rem;
 }
 
@@ -36,7 +117,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem clamp(1.5rem, 3vw, 2.5rem);
-  margin: 0;
+  margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -46,11 +127,11 @@
   align-content: start;
   gap: 0.5rem;
   padding-top: 0.9rem;
-  border-top: 1px solid rgba(250, 249, 247, 0.18);
+  border-top: 1px solid rgba(21, 18, 23, 0.16);
 }
 
 .refunds-number {
-  color: var(--coral);
+  color: #6b6570;
   font: 500 1rem / 1 var(--condensed);
   letter-spacing: 0.08em;
 }
@@ -60,37 +141,50 @@
   font: 400 1.35rem / 1.15 var(--condensed);
 }
 
-.refunds a {
+.refunds-panel a {
   color: inherit;
   text-decoration-color: var(--coral);
+  text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
 }
 
-.refunds a:is(:hover, :focus-visible) {
+.refunds-panel a:is(:hover, :focus-visible) {
   color: var(--coral);
 }
 
 .refunds-general {
   display: grid;
   gap: 0.5rem;
-  grid-column: 1 / -1;
+  margin-top: 1.5rem;
   padding-top: 1.25rem;
-  border-top: 1px solid rgba(250, 249, 247, 0.18);
+  border-top: 1px solid rgba(21, 18, 23, 0.16);
 }
 
-.refunds-general p:not(.station-code) {
-  color: rgba(250, 249, 247, 0.72);
+.refunds-panel .refunds-general p:not(.station-code) {
+  color: #5a5560;
   font-size: 0.88rem;
 }
 
-@media (max-width: 1000px) {
-  .refunds {
-    grid-template-columns: 1fr;
+@keyframes refunds-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .refunds-dialog[open] {
+    animation: none;
   }
 }
 
 @media (max-width: 640px) {
+  .refunds-open {
+    width: 100%;
+  }
+
   .refunds-list {
     grid-template-columns: 1fr;
   }
 }
+
